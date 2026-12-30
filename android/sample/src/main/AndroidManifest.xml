@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Cleartext: the sample may send to a Holmes on this computer. -->
     <application
         android:name=".SampleApp"
+        android:allowBackup="false"
         android:label="Holmes sample"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:usesCleartextTraffic="true">
+        android:networkSecurityConfig="@xml/network"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <meta-data android:name="holmesKey" android:value="${holmesKey}" />
         <meta-data android:name="holmesHost" android:value="${holmesHost}" />
         <activity android:name=".CartActivity" android:exported="true">

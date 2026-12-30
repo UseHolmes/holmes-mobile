@@ -6,8 +6,7 @@ on:
   push:
     tags: ["[0-9]*"]
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency: release
 
@@ -15,10 +14,14 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write # The gh-pages branch.
     steps:
+      # The build runs without a token; only the push at the end gets it.
       - uses: actions/checkout@v7
+        with: { persist-credentials: false }
       - uses: actions/checkout@v7
-        with: { ref: gh-pages, path: pages }
+        with: { ref: gh-pages, path: pages, persist-credentials: false }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: "17" }
       - name: A version is published once
@@ -30,9 +33,11 @@ jobs:
           ./gradlew :holmes:testDebugUnitTest :holmes:lintRelease :sample:assembleDebug
           :holmes:publishReleasePublicationToPagesRepository
       - working-directory: pages
+        env:
+          TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add com
           git commit -m "Publish $GITHUB_REF_NAME"
-          git push
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:gh-pages

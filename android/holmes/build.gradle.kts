@@ -30,7 +30,12 @@ dependencies {
     compileOnly("androidx.compose.ui:ui:1.9.4")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    constraints {
+        // Robolectric's own versions have known vulnerabilities.
+        testImplementation("com.google.guava:guava:33.8.0-jre")
+        testImplementation("org.bouncycastle:bcprov-jdk18on:1.87")
+    }
 }
 
 // ./gradlew :holmes:publishToMavenLocal, to try it in another app.
