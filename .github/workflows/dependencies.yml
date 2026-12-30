@@ -1,0 +1,27 @@
+# GitHub can't read Gradle's dependencies from the files, so Dependabot would
+# miss their vulnerabilities. This tells it which ones the build resolves.
+name: Dependencies
+
+on:
+  push:
+    branches: [main, claude/ci-and-scanning]
+
+permissions: {}
+
+jobs:
+  gradle:
+    name: Gradle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # The dependency graph.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          build-root-directory: android
+          dependency-graph: generate-and-submit
+          cache-disabled: true

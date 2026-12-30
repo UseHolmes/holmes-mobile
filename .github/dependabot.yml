@@ -1,0 +1,9 @@
+# The workflows name each action by commit, which Dependabot sends no alerts for.
+# So it opens one pull request a month with their updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
