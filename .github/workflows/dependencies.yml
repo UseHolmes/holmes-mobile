@@ -4,7 +4,7 @@ name: Dependencies
 
 on:
   push:
-    branches: [main, claude/ci-and-scanning]
+    branches: [main]
 
 permissions: {}
 
