@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+Package.resolved
+*.xcodeproj
+sample-ios/App/Info.plist
+/pages/

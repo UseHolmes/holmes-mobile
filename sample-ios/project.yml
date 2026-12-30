@@ -1,0 +1,22 @@
+# Makes HolmesSample.xcodeproj: `xcodegen` in this folder.
+name: HolmesSample
+options:
+  bundleIdPrefix: com.useholmes
+  deploymentTarget: { iOS: "17.0" }
+packages:
+  Holmes: { path: .. }
+targets:
+  HolmesSample:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies: [{ package: Holmes }]
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        # The sample may send to a Holmes on this computer.
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
+schemes:
+  HolmesSample:
+    build: { targets: { HolmesSample: all } }

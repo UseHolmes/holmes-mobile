@@ -1,0 +1,38 @@
+# A tag makes a release: Swift packages install from the tag itself, and Gradle
+# from the files this adds to the gh-pages branch, which GitHub Pages serves.
+name: Release
+
+on:
+  push:
+    tags: ["[0-9]*"]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: gh-pages, path: pages }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: A version is published once
+        run: |
+          grep -qF "version = \"$GITHUB_REF_NAME\"" android/holmes/build.gradle.kts
+          test ! -e "pages/com/useholmes/sdk/$GITHUB_REF_NAME"
+      - working-directory: android
+        run: >-
+          ./gradlew :holmes:testDebugUnitTest :holmes:lintRelease :sample:assembleDebug
+          :holmes:publishReleasePublicationToPagesRepository
+      - working-directory: pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add com
+          git commit -m "Publish $GITHUB_REF_NAME"
+          git push
